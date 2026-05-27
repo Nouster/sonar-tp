@@ -1,0 +1,28 @@
+import dependencies.Dependencies
+
+apply plugin: Dependencies.BuildPlugins.gradleVersions
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        jcenter()
+    }
+    dependencies {
+        classpath Dependencies.Plugins.android
+        classpath Dependencies.Plugins.gradleVersions
+        classpath Dependencies.Plugins.playServices
+        classpath Dependencies.Plugins.kotlin
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        jcenter()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://jitpack.io" }
+    }
+}
